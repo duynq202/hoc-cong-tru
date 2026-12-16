@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học Cộng Trừ - Toán Lớp 2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --blue:#2563eb; --blue-dark:#1e40af; --green:#16a34a; --orange:#ea580c;
+    --red:#dc2626; --ink:#1f2937; --muted:#6b7280; --line:#d1d5db;
+    --bg:#f3f6fb; --card:#ffffff; --soft:#eff6ff; --warn:#fff7ed; --ok:#f0fdf4;
+  }
+  html,body{height:100%;}
+  body{font-family:"Segoe UI", Tahoma, Arial, sans-serif; background:var(--bg); color:var(--ink); font-size:17px; line-height:1.45;}
+  header{background:var(--blue); color:#fff; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  header h1{font-size:24px; font-weight:700;}
+  header .sub{font-size:14px; opacity:.92;}
+  .head-right{display:flex; align-items:center; gap:10px; font-size:17px; font-weight:600;}
+  .head-btn{background:#fff; color:var(--blue-dark); border:none; border-radius:8px; padding:7px 14px; font-size:15px; font-weight:600; cursor:pointer; font-family:inherit;}
+  .head-btn:hover{background:#dbeafe;}
+  main{max-width:1220px; margin:0 auto; padding:16px; display:grid; grid-template-columns:292px 1fr; gap:16px; align-items:start;}
+  @media (max-width:860px){ main{grid-template-columns:1fr;} }
+  main.menu-hidden{grid-template-columns:1fr;}
+  main.menu-hidden #sidebar{display:none;}
+  .menu-btn{background:#fff; color:var(--blue-dark); border:none; border-radius:8px; padding:8px 16px; font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap;}
+  .menu-btn:hover{background:#dbeafe;}
+  .head-left{display:flex; align-items:center; gap:14px;}
+  .custom-bar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:var(--soft); border:1px solid #bfdbfe; border-radius:11px; padding:10px 14px; margin-bottom:14px;}
+  .custom-bar .custom-title{font-size:16px; font-weight:800; color:var(--blue-dark); white-space:nowrap;}
+  .custom-bar .custom-row{flex-wrap:nowrap;}
+  .custom-bar input{width:76px;}
+  .custom-go{border:none; border-radius:9px; padding:11px 18px; font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; background:var(--blue); color:#fff; white-space:nowrap;}
+  .custom-go:hover{background:var(--blue-dark);}
+  .custom-bar .custom-note{margin-top:0;}
+  .custom-bar .custom-error{margin-top:0; min-height:0; flex-basis:100%;}
+  .custom-bar .custom-error:empty{display:none;}
+  .ill-hidden-bar{display:none; align-items:center; justify-content:space-between; gap:10px; background:#fffbeb; border:1px dashed #f59e0b; border-radius:10px; padding:9px 14px; margin-bottom:16px; font-size:15.5px; font-weight:600; color:#92400e;}
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px;}
+  .panel h2{font-size:16px; margin-bottom:10px; color:var(--blue-dark);}
+  .panel + .panel{margin-top:16px;}
+  .topic-btn{display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; text-align:left; background:#fff; border:1.5px solid var(--line); border-radius:9px; padding:9px 12px; margin-bottom:7px; font-size:15.5px; cursor:pointer; font-family:inherit; color:var(--ink);}
+  .topic-btn:hover{border-color:var(--blue);}
+  .topic-btn.active{background:var(--blue); border-color:var(--blue); color:#fff; font-weight:700;}
+  .topic-btn .prog{font-size:12.5px; font-weight:700; background:#e0e7ff; color:var(--blue-dark); border-radius:20px; padding:2px 9px; white-space:nowrap;}
+  .topic-btn.active .prog{background:#fff;}
+  .topic-desc{font-size:14px; color:var(--muted); margin:2px 0 10px;}
+  .wide-btn{width:100%; border:none; border-radius:9px; padding:11px 0; font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; margin-top:8px;}
+  .btn-diag{background:#fff7ed; color:#9a3412; border:2px solid #fdba74;}
+  .btn-diag:hover{background:#ffedd5;}
+  .btn-blue{background:var(--blue); color:#fff;}
+  .btn-blue:hover{background:var(--blue-dark);}
+  .btn-outline{background:#fff; color:var(--blue-dark); border:2px solid var(--blue);}
+  .btn-outline:hover{background:var(--soft);}
+  .check-row{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:15.5px; cursor:pointer;}
+  .check-row input{width:19px; height:19px; cursor:pointer;}
+  .field-label{font-size:14.5px; font-weight:700; color:var(--muted); margin:10px 0 5px;}
+  select.full{width:100%; font-family:inherit; font-size:16px; padding:9px 10px; border:2px solid var(--line); border-radius:9px; background:#fff; color:var(--ink); cursor:pointer;}
+  .count-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;}
+  .count-btn{border:1.5px solid var(--line); background:#fff; border-radius:9px; padding:8px 0; font-size:15.5px; font-weight:600; cursor:pointer; font-family:inherit; color:var(--ink);}
+  .count-btn.active{background:var(--blue); border-color:var(--blue); color:#fff;}
+  .custom-row{display:flex; align-items:center; gap:7px;}
+  .custom-row input,.custom-row select{font-family:inherit; font-size:20px; font-weight:700; text-align:center; border:2px solid var(--line); border-radius:9px; padding:8px 2px; color:var(--ink); font-variant-numeric:tabular-nums; background:#fff;}
+  .custom-row input{width:72px;}
+  .custom-row input:focus,.custom-row select:focus{outline:3px solid #bfdbfe; border-color:var(--blue);}
+  .custom-row select{width:60px; cursor:pointer;}
+  .custom-note{font-size:14px; color:var(--muted); margin-top:8px;}
+  .cond-group{font-size:14px; font-weight:800; color:var(--muted); margin:12px 0 4px;}
+  .cond-row{display:flex; align-items:center; gap:8px; padding:5px 8px; border-radius:8px; font-size:15.5px; cursor:pointer;}
+  .cond-row:hover{background:var(--soft);}
+  .cond-row input{width:19px; height:19px; cursor:pointer; flex:none;}
+  .cond-row.off{display:none;}
+  .cond-error{font-size:14.5px; font-weight:600; color:var(--red); margin-top:9px;}
+  .cond-error:empty{display:none;}
+  .custom-error{font-size:14.5px; font-weight:600; color:var(--red); margin-top:8px; min-height:20px;}
+  .stats{font-size:15.5px; display:grid; grid-template-columns:1fr auto; row-gap:5px;}
+  .stats b{text-align:right;}
+  .recommend{margin-top:11px; background:var(--ok); border:1px solid #86efac; color:#166534; border-radius:9px; padding:9px 11px; font-size:15px; font-weight:600;}
+  .guide{font-size:15px;}
+  .guide p{margin-bottom:8px;}
+  .guide .key{background:var(--soft); border-radius:8px; padding:8px 10px; font-weight:600;}
+  .reset-btn{margin-top:10px; background:none; border:none; color:var(--muted); font-size:14px; cursor:pointer; text-decoration:underline; font-family:inherit; padding:0;}
+  /* Khu vực bài làm */
+  .work{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px 20px;}
+  .work-top{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;}
+  .work-top .title{font-size:20px; font-weight:700;}
+  .progress{font-size:15px; color:var(--muted); font-weight:600;}
+  .btn-random{background:#fff; color:var(--blue-dark); border:2px solid var(--blue); border-radius:9px; padding:8px 16px; font-size:15.5px; font-weight:700; cursor:pointer; font-family:inherit;}
+  .btn-random:hover{background:var(--soft);}
+  .bar{height:10px; background:#e5e7eb; border-radius:6px; overflow:hidden; margin:8px 0 14px; display:none;}
+  .bar > div{height:100%; background:var(--green); width:0; transition:width .3s;}
+  /* Hình minh họa */
+  .sticks-box{--cell:12px; --unit:26px; --frame:44px; background:#fffbeb; border:1px dashed #f59e0b; border-radius:10px; padding:12px 14px; margin-bottom:16px; min-height:74px;}
+  .sticks-box:fullscreen{--cell:24px; --unit:52px; --frame:84px; background:#fffbeb; padding:40px 48px; overflow:auto; display:flex; flex-direction:column; justify-content:center;}
+  .sticks-head{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px;}
+  .sticks-label{font-size:15.5px; font-weight:700; color:#92400e;}
+  .sticks-box:fullscreen .sticks-label{font-size:28px;}
+  .fs-btn{background:#fff; color:#92400e; border:2px solid #f59e0b; border-radius:9px; padding:7px 16px; font-size:15px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap;}
+  .fs-btn:hover{background:#fef3c7;}
+  .sticks-box:fullscreen .fs-btn{font-size:19px; padding:11px 22px;}
+  .sticks-legend{font-size:14px; color:#92400e; margin-bottom:10px; display:flex; gap:18px; flex-wrap:wrap;}
+  .sticks-box:fullscreen .sticks-legend{font-size:20px; margin-bottom:18px;}
+  .legend-item{display:inline-flex; align-items:center; gap:7px;}
+  .legend-ten{display:inline-grid; grid-template-columns:repeat(2,7px); gap:2px; padding:3px; border:1.5px solid var(--blue); border-radius:4px; background:#dbeafe;}
+  .legend-ten i{width:7px; height:7px; background:var(--blue); border-radius:2px; display:block;}
+  .legend-unit{width:16px; height:16px; background:#f59e0b; border:1.5px solid #b45309; border-radius:4px; display:inline-block;}
+  .sticks-row{display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap;}
+  .sticks-box:fullscreen .sticks-row{gap:30px;}
+  .stick-group{display:flex; align-items:flex-end; gap:9px; flex-wrap:wrap;}
+  .sticks-box:fullscreen .stick-group{gap:16px;}
+  .bundle{display:grid; grid-template-columns:repeat(2,var(--cell)); gap:3px; padding:7px; border:2px solid var(--blue); border-radius:10px; background:#dbeafe; position:relative; transition:opacity .7s ease, transform .7s ease;}
+  .bundle .stick{width:var(--cell); height:var(--cell); background:var(--blue); border-radius:3px;}
+  .bundle.new{border-color:var(--red); background:#fee2e2; box-shadow:0 0 0 3px #fecaca; animation:popIn .8s ease;}
+  .bundle.new .stick{background:var(--red);}
+  .bundle.hl{box-shadow:0 0 0 3px #fbbf24; animation:pulse 1.2s ease-in-out infinite;}
+  .bundle.crossed{opacity:.2; animation:fadeCross .9s ease;}
+  .bundle.crossed::after,.loose.crossed::after{content:""; position:absolute; left:-4px; right:-4px; top:50%; height:4px; background:var(--red); transform:rotate(-18deg); border-radius:2px;}
+  .loose{display:flex; gap:5px; flex-wrap:wrap; position:relative; padding:3px; max-width:calc(var(--unit) * 5 + 26px); border-radius:10px; transition:opacity .7s ease;}
+  .loose .stick{width:var(--unit); height:var(--unit); background:#f59e0b; border:2px solid #b45309; border-radius:7px;}
+  .loose.hl{box-shadow:0 0 0 3px #fbbf24; animation:pulse 1.2s ease-in-out infinite;}
+  .loose.crossed{opacity:.2; animation:fadeCross .9s ease;}
+  .loose.anim-in{animation:popIn .8s ease;}
+  .op-sign{font-size:32px; font-weight:700; padding-bottom:8px;}
+  .sticks-box:fullscreen .op-sign{font-size:58px;}
+  /* Khung 10 (ten frame) */
+  .ten-frame{display:grid; grid-template-columns:repeat(5,var(--frame)); gap:6px; padding:8px; border:2.5px solid #92400e; border-radius:12px; background:#fff; width:max-content;}
+  .ten-frame.hl{box-shadow:0 0 0 4px #fbbf24; animation:pulse 1.2s ease-in-out infinite;}
+  .tf-cell{width:var(--frame); height:var(--frame); border-radius:10px; border:2px dashed #d6c7a8; background:#fffbeb; position:relative; transition:all .5s ease;}
+  .tf-cell.blue{background:var(--blue); border:2px solid var(--blue-dark);}
+  .tf-cell.orange{background:#f59e0b; border:2px solid #b45309; animation:popIn .6s ease;}
+  .tf-cell.crossed{background:#f59e0b; border:2px solid #b45309; opacity:.22; animation:fadeCross .9s ease;}
+  .tf-cell.crossed::after{content:""; position:absolute; left:-3px; right:-3px; top:50%; height:4px; background:var(--red); transform:rotate(-20deg); border-radius:2px;}
+  .tf-cell.empty-hl{border:2.5px dashed var(--orange); animation:pulse 1.2s ease-in-out infinite;}
+  .outside-units{display:flex; gap:6px; flex-wrap:wrap; align-items:flex-end; max-width:calc(var(--frame) * 5);}
+  .outside-units .u{width:calc(var(--frame) * .82); height:calc(var(--frame) * .82); background:#f59e0b; border:2px solid #b45309; border-radius:9px; animation:popIn .6s ease;}
+  .outside-units .u.blue{background:var(--blue); border-color:var(--blue-dark);}
+  /* Tia số */
+  .num-line{display:flex; gap:0; margin-top:16px; flex-wrap:wrap;}
+  .nl-item{display:flex; flex-direction:column; align-items:center; width:44px; position:relative;}
+  .sticks-box:fullscreen .nl-item{width:76px;}
+  .nl-dot{width:16px; height:16px; border-radius:50%; background:#fff; border:2.5px solid #92400e; z-index:1;}
+  .nl-item.start .nl-dot{background:var(--blue); border-color:var(--blue-dark); transform:scale(1.25);}
+  .nl-item.path .nl-dot{background:#f59e0b; border-color:#b45309;}
+  .nl-item.end .nl-dot{background:var(--green); border-color:#14532d; transform:scale(1.35);}
+  .nl-num{font-size:16px; font-weight:700; margin-top:4px;}
+  .sticks-box:fullscreen .nl-num{font-size:26px;}
+  .nl-item::before{content:""; position:absolute; top:7px; left:-50%; width:100%; height:3px; background:#d6c7a8;}
+  .nl-item:first-child::before{display:none;}
+  .sticks-note{margin-top:11px; font-size:16px; font-weight:600; color:#92400e;}
+  .sticks-box:fullscreen .sticks-note{font-size:24px; margin-top:22px;}
+  @keyframes popIn{0%{transform:scale(.35); opacity:0;} 60%{transform:scale(1.18); opacity:1;} 100%{transform:scale(1); opacity:1;}}
+  @keyframes fadeCross{from{opacity:1;} to{opacity:.2;}}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px #fbbf24;} 50%{box-shadow:0 0 0 7px rgba(251,191,36,.45);}}
+  /* Phép tính */
+  .calc-wrap{display:flex; gap:26px; flex-wrap:wrap; align-items:flex-start;}
+  .calc{font-size:52px; font-weight:700; line-height:1.18; text-align:right; font-variant-numeric:tabular-nums; min-width:190px; padding:6px 14px 4px 8px; background:var(--soft); border-radius:12px; position:relative;}
+  .calc.horizontal{text-align:center; padding:16px 22px; min-width:250px;}
+  .calc .decomp{font-size:21px; font-weight:700; color:var(--orange); margin-top:6px; min-height:28px;}
+  .calc .row{display:flex; justify-content:flex-end; align-items:center; gap:14px;}
+  .calc .sign{width:38px; text-align:center;}
+  .calc .digits{display:flex;}
+  .calc .digit{width:44px; text-align:center; border-radius:8px;}
+  .calc .digit.hl{background:#fde68a; outline:2.5px solid #f59e0b;}
+  .calc .digit.done{color:var(--green);}
+  .calc .digit.empty{color:#9ca3af;}
+  .calc hr{border:none; border-top:4px solid var(--ink); margin:5px 0 5px 44px; border-radius:2px;}
+  .carry{position:absolute; top:2px; right:52px; background:var(--red); color:#fff; font-size:17px; font-weight:800; width:27px; height:27px; line-height:27px; text-align:center; border-radius:50%; display:none;}
+  .col-labels{display:flex; justify-content:flex-end; font-size:13px; color:var(--muted); font-weight:700; padding-right:14px;}
+  .col-labels span{width:44px; text-align:center; white-space:nowrap;}
+  .ask{flex:1; min-width:290px;}
+  .prompt{font-size:21px; font-weight:700; margin-bottom:12px; min-height:58px;}
+  .prompt .hl-text{color:var(--orange);}
+  .answer-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  #answer{width:130px; font-size:36px; font-weight:700; text-align:center; padding:7px 6px; border:2.5px solid var(--blue); border-radius:10px; font-family:inherit; color:var(--ink); font-variant-numeric:tabular-nums;}
+  #answer:focus{outline:3px solid #bfdbfe;}
+  .btn{border:none; border-radius:10px; padding:13px 22px; font-size:17px; font-weight:700; cursor:pointer; font-family:inherit;}
+  .btn-check{background:var(--green); color:#fff;}
+  .btn-check:hover{background:#15803d;}
+  .btn-hint{background:#fff; color:var(--orange); border:2px solid var(--orange); padding:11px 18px;}
+  .btn-hint:hover{background:var(--warn);}
+  .btn-speak{background:#fff; color:var(--blue-dark); border:2px solid var(--line); padding:11px 16px;}
+  .btn-next{background:var(--blue); color:#fff; display:none;}
+  .btn-next:hover{background:var(--blue-dark);}
+  .feedback{margin-top:14px; font-size:17.5px; font-weight:600; min-height:52px; border-radius:10px; padding:0;}
+  .feedback.show{padding:11px 14px;}
+  .feedback.ok{background:var(--ok); color:#166534; border:1px solid #86efac;}
+  .feedback.bad{background:#fef2f2; color:#991b1b; border:1px solid #fca5a5;}
+  .feedback.info{background:var(--warn); color:#9a3412; border:1px solid #fdba74;}
+  .pad{display:grid; grid-template-columns:repeat(5,58px); gap:8px; margin-top:16px;}
+  .pad button{font-size:23px; font-weight:700; padding:11px 0; border:1.5px solid var(--line); background:#fff; border-radius:10px; cursor:pointer; font-family:inherit; color:var(--ink);}
+  .pad button:hover{border-color:var(--blue); background:var(--soft);}
+  .summary{display:none;}
+  .summary h3{font-size:23px; margin-bottom:10px;}
+  .summary .score{font-size:44px; font-weight:800; color:var(--blue-dark); margin:6px 0 12px;}
+  .summary ul{margin:8px 0 16px 22px; font-size:16.5px;}
+  .summary li{margin-bottom:6px;}
+  .summary .btn{margin-right:10px; margin-top:8px;}
+  footer{text-align:center; color:var(--muted); font-size:13.5px; padding:6px 16px 20px;}
+  .star-pop{position:fixed; font-size:34px; pointer-events:none; z-index:50; animation:pop 1.1s ease-out forwards;}
+  @keyframes pop{0%{transform:translateY(0) scale(.6); opacity:0;} 25%{opacity:1;} 100%{transform:translateY(-130px) scale(1.25) rotate(24deg); opacity:0;}}
+  /* In phiếu */
+  #printArea{display:none;}
+  @media print{
+    body > header, body > main, body > footer{display:none !important;}
+    #printArea{display:block; font-family:"Times New Roman", serif; color:#000; padding:10mm;}
+    #printArea h1{font-size:20pt; text-align:center; margin-bottom:4mm;}
+    #printArea .meta{font-size:13pt; margin-bottom:6mm;}
+    #printArea .grid{display:grid; grid-template-columns:1fr 1fr; gap:7mm 12mm; font-size:16pt;}
+    #printArea .answers{page-break-before:always; font-size:13pt; line-height:1.9;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-left">
+    <button class="menu-btn" id="menuBtn" type="button">☰ Ẩn menu</button>
+    <div>
+    <h1>Học Cộng Trừ</h1>
+    <div class="sub">Toán lớp 2 · Từ phép tính đơn giản đến có nhớ · Học offline</div>
+    </div>
+  </div>
+  <div class="head-right">
+    <span id="starCount">★ 0</span>
+    <button class="head-btn" id="soundBtn" type="button">Âm thanh: Bật</button>
+  </div>
+</header>
+
+<main id="mainGrid">
+  <div id="sidebar">
+    <section class="panel">
+      <h2>Lộ trình học</h2>
+      <div id="topicList"></div>
+      <div class="topic-desc" id="topicDesc"></div>
+      <button class="wide-btn btn-diag" id="diagBtn" type="button">Kiểm tra nhanh: bắt đầu từ đâu?</button>
+      <label class="check-row"><input type="checkbox" id="stepToggle" checked> Làm từng bước</label>
+      <label class="check-row"><input type="checkbox" id="sticksToggle" checked> Xem hình minh họa</label>
+    </section>
+
+    <section class="panel">
+      <h2>Tạo đề ngẫu nhiên</h2>
+      <div class="field-label">Chủ đề của đề</div>
+      <select class="full" id="testTopic"></select>
+      <div class="field-label">Số câu</div>
+      <div class="count-row" id="countRow">
+        <button class="count-btn" data-count="5" type="button">5 câu</button>
+        <button class="count-btn active" data-count="10" type="button">10 câu</button>
+        <button class="count-btn" data-count="20" type="button">20 câu</button>
+      </div>
+      <button class="wide-btn btn-blue" id="makeTestBtn" type="button">Tạo đề và làm ngay</button>
+      <button class="wide-btn btn-outline" id="printBtn" type="button">In phiếu bài tập</button>
+    </section>
+
+    <section class="panel">
+      <h2>Sinh câu ngẫu nhiên theo điều kiện</h2>
+      <div class="field-label">Phép tính</div>
+      <div class="count-row" id="condOpRow">
+        <button class="count-btn active" data-op="+" type="button">Phép cộng</button>
+        <button class="count-btn" data-op="-" type="button">Phép trừ</button>
+        <button class="count-btn" data-op="both" type="button">Cả hai</button>
+      </div>
+      <div id="condList"></div>
+      <div class="custom-note">Tích một hoặc nhiều điều kiện, câu sinh ra sẽ đạt tất cả điều kiện đã tích. Không tích điều kiện nào thì sinh tự do trong phạm vi 100.</div>
+      <div class="cond-error" id="condError"></div>
+      <button class="wide-btn btn-blue" id="condOneBtn" type="button">Sinh 1 câu và làm ngay</button>
+      <button class="wide-btn btn-outline" id="condTestBtn" type="button">Tạo đề theo điều kiện</button>
+      <button class="wide-btn btn-outline" id="condPrintBtn" type="button">In phiếu theo điều kiện</button>
+    </section>
+
+    <section class="panel">
+      <h2>Kết quả của em</h2>
+      <div class="stats">
+        <span>Đã làm</span><b id="stTotal">0 câu</b>
+        <span>Đúng ngay lần đầu</span><b id="stFirst">0 câu</b>
+        <span>Đúng liên tiếp</span><b id="stStreak">0</b>
+        <span>Lỗi quên nhớ</span><b id="stForget">0</b>
+        <span>Lỗi trừ ngược</span><b id="stReverse">0</b>
+      </div>
+      <div class="recommend" id="recommend"></div>
+      <button class="reset-btn" id="resetBtn" type="button">Xoá kết quả đã lưu</button>
+    </section>
+
+    <section class="panel guide">
+      <h2>Nhớ nhé</h2>
+      <div id="guideBox"></div>
+    </section>
+  </div>
+
+  <section class="work">
+    <div class="custom-bar">
+      <span class="custom-title">Tự nhập phép tính</span>
+      <div class="custom-row">
+        <input id="customA" inputmode="numeric" placeholder="47" aria-label="Số thứ nhất">
+        <select id="customOp" aria-label="Phép tính">
+          <option value="+">+</option>
+          <option value="-">−</option>
+        </select>
+        <input id="customB" inputmode="numeric" placeholder="38" aria-label="Số thứ hai">
+      </div>
+      <button class="custom-go" id="customBtn" type="button">Làm phép tính này</button>
+      <span class="custom-note">Hai số từ 0 đến 100, tổng hoặc hiệu trong phạm vi 100.</span>
+      <div class="custom-error" id="customError"></div>
+    </div>
+    <div class="work-top">
+      <div class="title" id="workTitle"></div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="progress" id="progressText"></div>
+        <button class="btn-random" id="randomBtn" type="button">Câu ngẫu nhiên</button>
+      </div>
+    </div>
+    <div class="bar" id="progressBar"><div id="progressFill"></div></div>
+
+    <div id="exerciseArea">
+      <div class="ill-hidden-bar" id="illHiddenBar">
+        <span>Hình minh họa đang ẩn</span>
+        <button class="fs-btn" id="showIllBtn" type="button">Hiện hình</button>
+      </div>
+      <div class="sticks-box" id="sticksBox">
+        <div class="sticks-head">
+          <div class="sticks-label" id="sticksLabel">Hình minh họa</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="fs-btn" id="hideIllBtn" type="button">Ẩn hình</button>
+            <button class="fs-btn" id="fsBtn" type="button">Phóng to toàn màn hình</button>
+          </div>
+        </div>
+        <div class="sticks-legend" id="sticksLegend"></div>
+        <div class="sticks-row" id="sticksRow"></div>
+        <div id="numLineBox"></div>
+        <div class="sticks-note" id="sticksNote"></div>
+      </div>
+
+      <div class="calc-wrap">
+        <div>
+          <div class="col-labels" id="colLabels"></div>
+          <div class="calc" id="calcBox"></div>
+        </div>
+        <div class="ask">
+          <div class="prompt" id="prompt"></div>
+          <div class="answer-row">
+            <input id="answer" inputmode="numeric" autocomplete="off" aria-label="Đáp án">
+            <button class="btn btn-check" id="checkBtn" type="button">Kiểm tra</button>
+            <button class="btn btn-hint" id="hintBtn" type="button">Gợi ý</button>
+            <button class="btn btn-speak" id="speakBtn" type="button">Nghe đọc</button>
+            <button class="btn btn-next" id="nextBtn" type="button">Câu tiếp theo →</button>
+          </div>
+          <div class="feedback" id="feedback"></div>
+          <div class="pad" id="pad"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary" id="summaryArea"></div>
+  </section>
+</main>
+<footer>App chạy hoàn toàn offline. Kết quả học được lưu trên máy này.</footer>
+<div id="printArea"></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const tens = n => Math.floor(n / 10);
+const units = n => n % 10;
+const opSign = op => op === "+" ? "+" : "−";
+
+/* ================= Chủ đề theo lộ trình ================= */
+const TOPICS = [
+  { id:"pair10",   name:"1. Cặp số thành 10",            desc:"7 + ? = 10. Thuộc các cặp bạn thành 10 là nền tảng để bỏ đếm tay.",
+    guide:"<p class='key'>Các cặp bạn thành 10: 1-9, 2-8, 3-7, 4-6, 5-5.</p><p>Nhìn khung 10: số ô trống chính là số còn thiếu.</p>" },
+  { id:"within10", name:"2. Cộng, trừ trong phạm vi 10",  desc:"Đếm tiếp, đếm lùi bằng khung 10 và tia số thay cho đếm ngón tay.",
+    guide:"<p class='key'>Cộng: đếm tiếp từ số lớn hơn.</p><p class='key'>Trừ: đếm lùi từ số bị trừ.</p><p>Nhìn khung 10 và tia số, không cần đếm ngón tay.</p>" },
+  { id:"add20",    name:"3. Cộng qua 10 (phạm vi 20)",    desc:"Làm tròn 10 trước: 8 + 5 = 8 + 2 + 3 = 13.",
+    guide:"<p class='key'>Làm tròn 10: tách số thứ hai để cộng đủ 10 trước.</p><p>8 + 5: 8 cần 2 nữa là 10, tách 5 thành 2 và 3, 10 + 3 = 13.</p>" },
+  { id:"sub20",    name:"4. Trừ qua 10 (phạm vi 20)",     desc:"Tách số bị trừ thành 10 và phần lẻ: 13 − 5 = 10 − 5 + 3 = 8.",
+    guide:"<p class='key'>Tách số bị trừ thành 10 và phần lẻ.</p><p>13 − 5: 13 = 10 + 3, 10 − 5 = 5, 5 + 3 = 8.</p>" },
+  { id:"nocarry",  name:"5. Cộng, trừ không nhớ (100)",   desc:"Đặt tính thẳng cột, tính hàng đơn vị trước, hàng chục sau.",
+    guide:"<p class='key'>Đặt tính thẳng cột chục, cột đơn vị.</p><p>Tính hàng đơn vị trước, hàng chục sau.</p>" },
+  { id:"carryAdd", name:"6. Cộng có nhớ (phạm vi 100)",   desc:"Đủ 10 ô đơn vị thì đổi thành 1 thanh chục, nhớ 1 sang hàng chục.",
+    guide:"<p class='key'>Đủ 10 ô đơn vị, đổi thành 1 thanh chục.</p><p>Hàng đơn vị được 10 trở lên: viết chữ số đơn vị, nhớ 1.</p>" },
+  { id:"carrySub", name:"7. Trừ có nhớ (phạm vi 100)",    desc:"Thiếu ô đơn vị thì đổi 1 thanh chục thành 10 ô đơn vị, nhớ 1.",
+    guide:"<p class='key'>Thiếu ô đơn vị, đổi 1 thanh chục thành 10 ô đơn vị.</p><p>Đã đổi 1 thanh chục thì hàng chục phải trừ thêm 1.</p>" },
+  { id:"mix",      name:"8. Luyện trộn tất cả",           desc:"Trộn mọi chủ đề để kiểm tra mức thành thạo chung.",
+    guide:"<p class='key'>Nhìn phép tính, tự hỏi: thuộc dạng nào?</p><p>Cặp thành 10, qua 10, không nhớ hay có nhớ?</p>" }
+];
+const topicById = id => TOPICS.find(t => t.id === id);
+const LEARN_TOPICS = TOPICS.slice(0, 7).map(t => t.id);
+
+let currentTopic = "pair10";
+let q = null;              // {topic,a,b,op,answer,missing,carry,unitDigit,tenDigit,steps}
+let step = 0;
+let wrongAttempts = 0;
+let hintUsed = false;
+let finished = false;
+let lastKey = null;
+let testState = null;      // {topic,count,index,correct,wrongList,seen,diagnostic,seq}
+let testCount = 10;
+let soundOn = true;
+let illHidden = false;
+
+/* ================= Thống kê ================= */
+let stats = loadStats();
+function emptyStats(){
+  const per = {};
+  TOPICS.forEach(t => per[t.id] = { total:0, first:0 });
+  return { total:0, first:0, streak:0, bestStreak:0, forget:0, reverse:0, stars:0, per:per };
+}
+function loadStats(){
+  try {
+    const s = JSON.parse(localStorage.getItem("hocCongTruStatsV2") || "null");
+    if (s && s.per) return s;
+    const old = JSON.parse(localStorage.getItem("congTruCoNhoStats") || "null");
+    const base = emptyStats();
+    if (old){ base.total = old.total||0; base.first = old.first||0; base.stars = old.stars||0;
+              base.forget = old.forget||0; base.reverse = old.reverse||0; }
+    return base;
+  } catch(e){ return emptyStats(); }
+}
+function saveStats(){
+  try { localStorage.setItem("hocCongTruStatsV2", JSON.stringify(stats)); } catch(e){}
+  renderStats(); renderTopicList();
+}
+function topicRate(id){
+  const p = stats.per[id];
+  return p && p.total ? Math.round(p.first / p.total * 100) : null;
+}
+function recommendedTopic(){
+  for (const id of LEARN_TOPICS){
+    const p = stats.per[id];
+    if (!p || p.total < 5 || p.first / p.total < 0.8) return id;
+  }
+  return "mix";
+}
+function renderStats(){
+  $("stTotal").textContent = stats.total + " câu";
+  $("stFirst").textContent = stats.first + " câu";
+  $("stStreak").textContent = stats.streak;
+  $("stForget").textContent = stats.forget;
+  $("stReverse").textContent = stats.reverse;
+  $("starCount").textContent = "★ " + stats.stars;
+  const rec = topicById(recommendedTopic());
+  $("recommend").textContent = "Chủ đề nên học tiếp: " + rec.name.replace(/^\d+\.\s*/, "");
+}
+function renderTopicList(){
+  $("topicList").innerHTML = TOPICS.map(t => {
+    const r = topicRate(t.id);
+    return '<button class="topic-btn' + (t.id === currentTopic && !testState ? " active" : "")
+      + '" data-topic="' + t.id + '" type="button"><span>' + t.name + '</span>'
+      + '<span class="prog">' + (r === null ? "chưa học" : r + "%") + "</span></button>";
+  }).join("");
+  document.querySelectorAll(".topic-btn").forEach(btn =>
+    btn.addEventListener("click", () => selectTopic(btn.dataset.topic)));
+  $("topicDesc").textContent = topicById(currentTopic).desc;
+  $("guideBox").innerHTML = topicById(currentTopic).guide;
+}
+
+/* ================= Sinh phép tính theo chủ đề =================
+   Mọi phép tính đều đạt điều kiện của chủ đề:
+   pair10: a + b = 10 | within10: kết quả trong phạm vi 10
+   add20: tổng 11..18, cả hai số < 10 | sub20: số bị trừ 11..18, phải qua 10
+   nocarry: không nhớ, kết quả 11..99 | carryAdd/carrySub: luôn có nhớ, trong phạm vi 100 */
+function genForTopic(topic){
+  for (let i = 0; i < 600; i++){
+    let a, b, op;
+    if (topic === "pair10"){ a = rand(1, 9); b = 10 - a; op = "+"; }
+    else if (topic === "within10"){
+      op = Math.random() < 0.5 ? "+" : "-";
+      if (op === "+"){ a = rand(2, 9); b = rand(1, 10 - a); }
+      else { a = rand(3, 10); b = rand(1, a - 1); }
+    }
+    else if (topic === "add20"){ a = rand(6, 9); b = rand(Math.max(11 - a, 2), 9); op = "+"; }
+    else if (topic === "sub20"){ a = rand(11, 18); b = rand(units(a) + 1, 9); if (b < 2) continue; op = "-"; }
+    else if (topic === "nocarry"){
+      op = Math.random() < 0.5 ? "+" : "-";
+      a = rand(21, 89); b = Math.random() < 0.35 ? rand(2, 9) : rand(11, 78);
+      if (op === "+" && (a + b > 99 || units(a) + units(b) >= 10)) continue;
+      if (op === "-" && (a - b < 11 || units(a) < units(b))) continue;
+    }
+    else if (topic === "carryAdd"){
+      op = "+"; a = rand(25, 89); b = Math.random() < 0.45 ? rand(5, 9) : rand(15, 74);
+      if (a + b > 99 || units(a) + units(b) < 10) continue;
+    }
+    else if (topic === "carrySub"){
+      op = "-"; a = rand(41, 99); b = Math.random() < 0.45 ? rand(5, 9) : rand(15, 78);
+      if (a - b < 11 || units(a) >= units(b)) continue;
+    }
+    else { return genForTopic(LEARN_TOPICS[rand(0, LEARN_TOPICS.length - 1)]); }
+    return { topic: topic, a: a, b: b, op: op };
+  }
+  return { topic: "carryAdd", a: 38, b: 25, op: "+" };
+}
+/* ---------- Sinh câu ngẫu nhiên theo điều kiện người dùng chọn ---------- */
+const CONDITIONS = [
+  { id:"sumRound",   op:"+",    group:"Điều kiện phép cộng", label:"Tổng tròn chục (10, 20, 30…)" },
+  { id:"sumUnder10", op:"+",    group:"Điều kiện phép cộng", label:"Tổng dưới 10" },
+  { id:"sumUnder20", op:"+",    group:"Điều kiện phép cộng", label:"Tổng dưới 20" },
+  { id:"sumOver10",  op:"+",    group:"Điều kiện phép cộng", label:"Tổng trên 10 (qua 10)" },
+  { id:"addCarry",   op:"+",    group:"Điều kiện phép cộng", label:"Cộng có nhớ" },
+  { id:"addNoCarry", op:"+",    group:"Điều kiện phép cộng", label:"Cộng không nhớ" },
+  { id:"subBorrow",  op:"-",    group:"Điều kiện phép trừ",  label:"Trừ có nhớ" },
+  { id:"subNoBorrow",op:"-",    group:"Điều kiện phép trừ",  label:"Trừ không nhớ" },
+  { id:"minUnder10", op:"-",    group:"Điều kiện phép trừ",  label:"Số bị trừ nhỏ hơn 10" },
+  { id:"minUnder20", op:"-",    group:"Điều kiện phép trừ",  label:"Số bị trừ nhỏ hơn 20" },
+  { id:"diffRound",  op:"-",    group:"Điều kiện phép trừ",  label:"Hiệu tròn chục (10, 20, 30…)" },
+  { id:"twoOne",     op:"both", group:"Dạng số",             label:"Số có 2 chữ số với số có 1 chữ số" },
+  { id:"twoTwo",     op:"both", group:"Dạng số",             label:"Hai số đều có 2 chữ số" }
+];
+function condHolds(id, a, b, op){
+  const ans = op === "+" ? a + b : a - b;
+  switch (id){
+    case "sumRound": return ans >= 10 && ans % 10 === 0;
+    case "sumUnder10": return ans < 10;
+    case "sumUnder20": return ans < 20;
+    case "sumOver10": return ans > 10;
+    case "addCarry": return units(a) + units(b) >= 10;
+    case "addNoCarry": return units(a) + units(b) < 10;
+    case "subBorrow": return a >= 10 && units(a) < units(b);
+    case "subNoBorrow": return units(a) >= units(b);
+    case "minUnder10": return a < 10;
+    case "minUnder20": return a < 20;
+    case "diffRound": return ans >= 10 && ans % 10 === 0;
+    case "twoOne": return a >= 10 && b < 10;
+    case "twoTwo": return a >= 10 && b >= 10;
+  }
+  return true;
+}
+function condConflict(sel){
+  const has = id => sel.includes(id);
+  if (has("addCarry") && has("addNoCarry")) return "“Cộng có nhớ” và “Cộng không nhớ” không thể cùng lúc.";
+  if (has("subBorrow") && has("subNoBorrow")) return "“Trừ có nhớ” và “Trừ không nhớ” không thể cùng lúc.";
+  if (has("twoOne") && has("twoTwo")) return "Hai dạng số đang mâu thuẫn nhau.";
+  if (has("sumUnder10") && has("sumRound")) return "Tổng dưới 10 thì không thể tròn chục (10, 20…).";
+  if (has("sumUnder10") && has("sumOver10")) return "Tổng không thể vừa dưới 10 vừa trên 10.";
+  if (has("sumUnder10") && has("addCarry")) return "Tổng dưới 10 thì không có nhớ được.";
+  if (has("sumUnder10") && (has("twoOne") || has("twoTwo"))) return "Tổng dưới 10 thì cả hai số đều phải nhỏ hơn 10.";
+  if (has("sumUnder20") && has("twoTwo")) return "Hai số có 2 chữ số cộng lại ít nhất bằng 20, không thể dưới 20.";
+  if (has("minUnder10") && has("subBorrow")) return "Số bị trừ nhỏ hơn 10 thì không trừ có nhớ được.";
+  if (has("minUnder10") && (has("twoOne") || has("twoTwo"))) return "Số bị trừ nhỏ hơn 10 thì không thể là số có 2 chữ số.";
+  if (has("minUnder10") && has("diffRound")) return "Số bị trừ nhỏ hơn 10 thì hiệu không thể tròn chục từ 10 trở lên.";
+  return null;
+}
+let condOp = "+";
+let condState = null;   // {op, sel} khi đang luyện theo điều kiện
+function genByConditions(opChoice, sel){
+  const ops = opChoice === "both" ? ["+", "-"] : [opChoice];
+  for (let attempt = 0; attempt < 40000; attempt++){
+    const op = ops[rand(0, ops.length - 1)];
+    let aMax = 99, bMax = 99;
+    if (sel.includes("sumUnder10")){ aMax = 8; bMax = 8; }
+    else if (sel.includes("sumUnder20")){ aMax = 18; bMax = 18; }
+    if (sel.includes("minUnder10")) aMax = Math.min(aMax, 9);
+    else if (sel.includes("minUnder20")) aMax = Math.min(aMax, 19);
+    const a = rand(2, aMax), b = rand(1, bMax);
+    if (op === "+" && a + b > 100) continue;
+    if (op === "-" && b > a) continue;
+    const relevant = sel.filter(id => {
+      const c = CONDITIONS.find(x => x.id === id);
+      return c.op === "both" || c.op === op;
+    });
+    if (relevant.every(id => condHolds(id, a, b, op)))
+      return { topic: classifyCustom(a, b, op), a: a, b: b, op: op };
+  }
+  return null;
+}
+function selectedConditions(){
+  return Array.from(document.querySelectorAll("#condList input:checked")).map(i => i.value);
+}
+function condLabel(opChoice, sel){
+  const opName = opChoice === "+" ? "Phép cộng" : opChoice === "-" ? "Phép trừ" : "Cộng và trừ";
+  if (!sel.length) return opName + " ngẫu nhiên";
+  return opName + ": " + sel.map(id => CONDITIONS.find(c => c.id === id).label.toLowerCase()).join(", ");
+}
+function classifyCustom(a, b, op){
+  const ans = op === "+" ? a + b : a - b;
+  if (a >= 100 || b >= 100 || ans >= 100) return "carryAdd";
+  if (op === "+" && ans <= 10) return "within10";
+  if (op === "-" && a <= 10) return "within10";
+  if (op === "+" && a < 10 && b < 10 && ans > 10) return "add20";
+  if (op === "-" && a > 10 && a < 20 && b < 10 && units(a) < b) return "sub20";
+  const carry = op === "+" ? units(a) + units(b) >= 10 : units(a) < units(b);
+  if (!carry) return "nocarry";
+  return op === "+" ? "carryAdd" : "carrySub";
+}
+function makeQuestion(raw){
+  const answer = raw.op === "+" ? raw.a + raw.b : raw.a - raw.b;
+  let unitDigit, carry;
+  if (raw.op === "+"){
+    const s = units(raw.a) + units(raw.b);
+    unitDigit = s % 10; carry = Math.floor(s / 10);
+  } else if (units(raw.a) >= units(raw.b)){
+    unitDigit = units(raw.a) - units(raw.b); carry = 0;
+  } else {
+    unitDigit = units(raw.a) + 10 - units(raw.b); carry = 1;
+  }
+  const qq = { topic: raw.topic, a: raw.a, b: raw.b, op: raw.op,
+    missing: raw.topic === "pair10",
+    answer: raw.topic === "pair10" ? raw.b : answer,
+    fullAnswer: answer, unitDigit: unitDigit, carry: carry, tenDigit: tens(answer) };
+  qq.steps = buildSteps(qq);
+  return qq;
+}
+function buildSteps(qq){
+  const a = qq.a, b = qq.b;
+  if (qq.topic === "pair10")
+    return [{ prompt: a + " + <span class='hl-text'>?</span> = 10.<br>Nhìn khung 10: còn mấy ô trống?",
+              expected: b, stage: 0, ok: "Đúng! " + a + " và " + b + " là cặp bạn thành 10." }];
+  if (qq.topic === "within10"){
+    if (qq.op === "+"){
+      const seq = [];
+      for (let n = a + 1; n <= qq.answer; n++) seq.push(n);
+      return [{ prompt: "Đếm tiếp từ " + a + ", thêm " + b + " nữa: <span class='hl-text'>"
+                  + seq.slice(0, -1).concat("?").join(", ") + "</span>",
+                expected: qq.answer, stage: 0, ok: "Đúng! Đếm tiếp thay cho đếm ngón tay nhé." }];
+    }
+    const seq = [];
+    for (let n = a - 1; n >= qq.answer; n--) seq.push(n);
+    return [{ prompt: "Đếm lùi từ " + a + ", bớt " + b + ": <span class='hl-text'>"
+                + seq.slice(0, -1).concat("?").join(", ") + "</span>",
+              expected: qq.answer, stage: 0, ok: "Đúng! Đếm lùi trên tia số rất nhanh." }];
+  }
+  if (qq.topic === "add20"){
+    const need = 10 - a, rest = b - need;
+    return [
+      { prompt: "Bước 1: " + a + " cần thêm mấy để đủ 10?", expected: need, stage: 0,
+        ok: "Đúng! " + a + " thêm " + need + " là đủ 10." },
+      { prompt: "Bước 2: Tách " + b + " thành " + need + " và mấy?", expected: rest, stage: 1,
+        ok: "Đúng! " + b + " = " + need + " + " + rest + "." },
+      { prompt: "Bước 3: 10 + " + rest + " = ?", expected: qq.answer, stage: 1,
+        ok: "Đúng! " + a + " + " + b + " = " + a + " + " + need + " + " + rest + " = " + qq.answer + "." }
+    ];
+  }
+  if (qq.topic === "sub20"){
+    const u = units(a);
+    return [
+      { prompt: "Bước 1: " + a + " tách thành 10 và mấy?", expected: u, stage: 0,
+        ok: "Đúng! " + a + " = 10 + " + u + "." },
+      { prompt: "Bước 2: 10 − " + b + " = ?", expected: 10 - b, stage: 1,
+        ok: "Đúng! 10 − " + b + " = " + (10 - b) + "." },
+      { prompt: "Bước 3: " + (10 - b) + " + " + u + " = ?", expected: qq.answer, stage: 2,
+        ok: "Đúng! " + a + " − " + b + " = " + qq.answer + "." }
+    ];
+  }
+  // Phạm vi 100: hàng đơn vị rồi hàng chục
+  const steps = [];
+  if (qq.op === "+")
+    steps.push({ prompt: "Bước 1 - Hàng đơn vị: <span class='hl-text'>" + units(a) + " + " + units(b) + " = ?</span>"
+        + (qq.carry ? "<br>Được 10 trở lên thì viết chữ số đơn vị, nhớ 1 sang hàng chục." : ""),
+      expected: qq.unitDigit, stage: 0,
+      ok: qq.carry ? "Đúng! Viết " + qq.unitDigit + ", nhớ 1 sang hàng chục."
+                   : "Đúng! Viết " + qq.unitDigit + ". Câu này không phải nhớ." });
+  else if (qq.carry)
+    steps.push({ prompt: "Bước 1 - Hàng đơn vị: " + units(a) + " không trừ được " + units(b)
+        + ".<br>Lấy <span class='hl-text'>" + (units(a) + 10) + " − " + units(b) + " = ?</span> rồi nhớ 1.",
+      expected: qq.unitDigit, stage: 0,
+      ok: "Đúng! Viết " + qq.unitDigit + ", nhớ 1 sang hàng chục." });
+  else
+    steps.push({ prompt: "Bước 1 - Hàng đơn vị: <span class='hl-text'>" + units(a) + " − " + units(b) + " = ?</span>",
+      expected: qq.unitDigit, stage: 0, ok: "Đúng! Viết " + qq.unitDigit + "." });
+  if (qq.op === "+"){
+    const parts = [tens(a), tens(b), qq.carry].filter((v, i) => i === 0 || v > 0);
+    steps.push({ prompt: "Bước 2 - Hàng chục: <span class='hl-text'>" + parts.join(" + ") + " = ?</span>"
+        + (qq.carry ? "<br>Đừng quên cộng thêm 1 đã nhớ." : ""),
+      expected: qq.tenDigit, stage: 1, ok: "" });
+  } else if (qq.carry){
+    steps.push({ prompt: "Bước 2 - Hàng chục: " + tens(b) + " thêm 1 nhớ bằng " + (tens(b) + 1)
+        + ".<br><span class='hl-text'>" + tens(a) + " − " + (tens(b) + 1) + " = ?</span>",
+      expected: qq.tenDigit, stage: 1, ok: "" });
+  } else {
+    steps.push({ prompt: "Bước 2 - Hàng chục: <span class='hl-text'>" + tens(a) + " − " + tens(b) + " = ?</span>",
+      expected: qq.tenDigit, stage: 1, ok: "" });
+  }
+  return steps;
+}
+function hintText(){
+  const a = q.a, b = q.b;
+  if (q.topic === "pair10") return "Gợi ý: đếm số ô trống trong khung 10. " + a + " còn thiếu " + b + " nữa là đủ 10.";
+  if (q.topic === "within10")
+    return q.op === "+" ? "Gợi ý: bắt đầu từ " + a + ", đếm tiếp " + b + " số nữa trên tia số."
+                        : "Gợi ý: bắt đầu từ " + a + ", đếm lùi " + b + " số trên tia số.";
+  if (q.topic === "add20")
+    return "Gợi ý: làm tròn 10 trước. " + a + " cần " + (10 - a) + " nữa là 10, tách " + b
+      + " thành " + (10 - a) + " và " + (b - (10 - a)) + ".";
+  if (q.topic === "sub20")
+    return "Gợi ý: tách " + a + " thành 10 và " + units(a) + ". Tính 10 − " + b + " rồi cộng phần lẻ.";
+  if (q.a >= 100 || q.b >= 100 || q.fullAnswer >= 100)
+    return "Gợi ý: tính hàng đơn vị trước, rồi hàng chục, cuối cùng hàng trăm.";
+  if (q.op === "+")
+    return q.carry ? "Gợi ý: " + units(a) + " + " + units(b) + " = " + (units(a) + units(b))
+        + ". Viết " + q.unitDigit + ", nhớ 1. Hàng chục cộng thêm 1 đã nhớ."
+      : "Gợi ý: cộng hàng đơn vị trước, rồi cộng hàng chục. Câu này không phải nhớ.";
+  return q.carry ? "Gợi ý: đổi 1 thanh chục thành 10 ô đơn vị, lấy " + (units(a) + 10) + " − " + units(b)
+        + " = " + q.unitDigit + ". Viết " + q.unitDigit + ", nhớ 1. Hàng chục trừ thêm 1 đã nhớ."
+    : "Gợi ý: trừ hàng đơn vị trước, rồi trừ hàng chục. Câu này không phải nhớ.";
+}
+function classifyError(given){
+  if (q.carry === 1 && q.op === "+" && given === q.fullAnswer - 10) return "forget";
+  if (q.carry === 1 && q.op === "-" && given === q.fullAnswer + 10){
+    const reversed = (tens(q.a) - tens(q.b)) * 10 + (units(q.b) - units(q.a));
+    return given === reversed ? "reverse" : "forget";
+  }
+  return null;
+}
+function errorMessage(kind){
+  if (kind === "forget")
+    return q.op === "+" ? "Em tính đúng hàng đơn vị nhưng quên cộng thêm 1 đã nhớ ở hàng chục. Thử lại nhé!"
+      : "Em quên trừ thêm 1 đã nhớ ở hàng chục rồi. Đã đổi 1 thanh chục thì hàng chục phải bớt đi 1.";
+  if (kind === "reverse")
+    return "Em đang lấy số lớn trừ số bé ở hàng đơn vị. Không làm thế nhé: phải đổi 1 thanh chục thành 10 ô đơn vị rồi lấy "
+      + (units(q.a) + 10) + " − " + units(q.b) + ".";
+  return "Chưa đúng rồi. Em nhìn hình minh họa và làm chậm lại từng bước nhé.";
+}
+function readAloudText(){
+  if (q.missing) return q.a + " cộng " + q.b + " bằng 10. " + q.a + " và " + q.b + " là cặp bạn thành 10.";
+  return q.a + " " + (q.op === "+" ? "cộng" : "trừ") + " " + q.b + " bằng " + q.fullAnswer + ".";
+}
+
+/* ================= Hình minh họa ================= */
+function bundleHTML(cls){
+  let s = '<div class="bundle ' + (cls || "") + '">';
+  for (let i = 0; i < 10; i++) s += '<div class="stick"></div>';
+  return s + "</div>";
+}
+function looseHTML(n, cls){
+  if (n <= 0) return "";
+  let s = '<div class="loose ' + (cls || "") + '">';
+  for (let i = 0; i < n; i++) s += '<div class="stick"></div>';
+  return s + "</div>";
+}
+function blocksFor(n, newBundle, hl){
+  let s = '<div class="stick-group">';
+  for (let i = 0; i < tens(n); i++)
+    s += bundleHTML(newBundle && i === tens(n) - 1 ? "new" : (hl === "ten" ? "hl" : ""));
+  s += looseHTML(units(n), hl === "unit" ? "hl" : "");
+  return s + "</div>";
+}
+function tenFrame(cells, hl){
+  // cells: mảng 10 phần tử 'blue' | 'orange' | 'crossed' | 'empty' | 'empty-hl'
+  return '<div class="ten-frame' + (hl ? " hl" : "") + '">'
+    + cells.map(c => '<div class="tf-cell ' + (c === "empty" ? "" : c) + '"></div>').join("")
+    + "</div>";
+}
+function frameCells(blue, orange, crossed){
+  const cells = [];
+  for (let i = 0; i < 10; i++){
+    if (i < blue) cells.push("blue");
+    else if (i < blue + orange) cells.push("orange");
+    else if (i < blue + orange + (crossed || 0)) cells.push("crossed");
+    else cells.push("empty");
+  }
+  return cells;
+}
+function outsideUnits(n, blue){
+  if (n <= 0) return "";
+  let s = '<div class="outside-units">';
+  for (let i = 0; i < n; i++) s += '<div class="u' + (blue ? " blue" : "") + '"></div>';
+  return s + "</div>";
+}
+function numLine(start, end, showEnd){
+  let s = '<div class="num-line">';
+  for (let n = 0; n <= 10; n++){
+    let cls = "nl-item";
+    if (n === start) cls += " start";
+    else if (showEnd && n === end) cls += " end";
+    else if ((start < end && n > start && n < end) || (start > end && n < start && n > end)) cls += " path";
+    s += '<div class="' + cls + '"><div class="nl-dot"></div><div class="nl-num">' + n + "</div></div>";
+  }
+  return s + "</div>";
+}
+const LEGEND_BLOCKS = '<span class="legend-item"><span class="legend-ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> 1 thanh chục = 10</span>'
+  + '<span class="legend-item"><span class="legend-unit"></span> 1 ô đơn vị = 1</span>';
+const LEGEND_FRAME = '<span class="legend-item">Khung 10: đủ 10 ô là một chục. Ô xanh là số đã có, ô cam là phần thêm vào hoặc còn lại.</span>';
+
+function renderIllustration(stage){
+  const box = $("sticksBox");
+  if (illHidden || !$("sticksToggle").checked || testState){
+    box.style.display = "none";
+    $("illHiddenBar").style.display = testState ? "none" : "flex";
+    return;
+  }
+  box.style.display = "block";
+  $("illHiddenBar").style.display = "none";
+  const row = $("sticksRow"), note = $("sticksNote"), label = $("sticksLabel");
+  const a = q.a, b = q.b, done = finished;
+  $("numLineBox").innerHTML = "";
+  $("sticksLegend").innerHTML = ["pair10","within10","add20","sub20"].includes(q.topic) ? LEGEND_FRAME : LEGEND_BLOCKS;
+
+  if (q.topic === "pair10"){
+    label.textContent = "Khung 10: " + a + " cần thêm mấy để đủ 10?";
+    const cells = frameCells(a, done ? b : 0, 0).map(c => c === "empty" ? "empty-hl" : c);
+    row.innerHTML = tenFrame(cells, !done);
+    $("numLineBox").innerHTML = numLine(a, 10, done);
+    note.textContent = done ? a + " và " + b + " là cặp bạn thành 10."
+      : "Đếm số ô trống trong khung, đó là số còn thiếu.";
+    return;
+  }
+  if (q.topic === "within10"){
+    if (q.op === "+"){
+      label.textContent = "Khung 10 và tia số: " + a + " + " + b;
+      row.innerHTML = tenFrame(frameCells(a, b, 0), false);
+      $("numLineBox").innerHTML = numLine(a, q.answer, done);
+      note.textContent = done ? a + " + " + b + " = " + q.answer + "."
+        : "Đếm tiếp từ " + a + " trên tia số, thêm " + b + " bước.";
+    } else {
+      label.textContent = "Khung 10 và tia số: " + a + " − " + b;
+      row.innerHTML = tenFrame(frameCells(a - b, 0, b), false);
+      $("numLineBox").innerHTML = numLine(a, q.answer, done);
+      note.textContent = done ? a + " − " + b + " = " + q.answer + "."
+        : "Phần gạch chéo là " + b + " bị bớt đi. Đếm lùi từ " + a + " trên tia số.";
+    }
+    return;
+  }
+  if (q.topic === "add20"){
+    const need = 10 - a, rest = b - need;
+    if (stage === 0 && !done){
+      label.textContent = "Làm tròn 10: " + a + " + " + b;
+      row.innerHTML = tenFrame(frameCells(a, 0, 0).map(c => c === "empty" ? "empty-hl" : c), false)
+        + '<div class="op-sign">+</div>' + outsideUnits(b);
+      note.textContent = "Bước 1: khung còn trống mấy ô? " + a + " cần thêm mấy để đủ 10?";
+    } else {
+      label.textContent = "Đã làm tròn 10: " + a + " + " + need + " + " + rest;
+      row.innerHTML = tenFrame(frameCells(a, need, 0), true) + outsideUnits(rest);
+      note.textContent = done ? a + " + " + b + " = 10 + " + rest + " = " + q.answer + "."
+        : "Khung đã đầy 10, còn " + rest + " ô ở ngoài. 10 + " + rest + " = ?";
+    }
+    return;
+  }
+  if (q.topic === "sub20"){
+    const u = units(a);
+    if (stage === 0 && !done){
+      label.textContent = "Tách số bị trừ: " + a + " = 10 + " + u;
+      row.innerHTML = tenFrame(frameCells(10, 0, 0), true) + outsideUnits(u);
+      note.textContent = "Bước 1: " + a + " gồm một khung đầy 10 và mấy ô lẻ?";
+    } else if (stage === 1 && !done){
+      label.textContent = "Trừ trong khung 10: 10 − " + b;
+      row.innerHTML = tenFrame(frameCells(10 - b, 0, b), true) + outsideUnits(u);
+      note.textContent = "Bước 2: bớt " + b + " ô trong khung, còn lại mấy ô?";
+    } else {
+      label.textContent = "Cộng phần lẻ còn lại";
+      row.innerHTML = tenFrame(frameCells(10 - b, 0, b), false) + outsideUnits(u);
+      note.textContent = done ? a + " − " + b + " = " + q.answer + "."
+        : "Bước 3: trong khung còn " + (10 - b) + ", cộng thêm " + u + " ô lẻ ở ngoài.";
+    }
+    return;
+  }
+  // Phạm vi 100: thanh chục và ô đơn vị
+  if (q.op === "+"){
+    if (stage === 0 && !done){
+      label.textContent = "Hình minh họa: " + a + " và " + b;
+      row.innerHTML = blocksFor(a, false, "unit") + '<div class="op-sign">+</div>' + blocksFor(b, false, "unit");
+      note.textContent = "Bước 1: nhìn các ô đơn vị màu cam. Gộp lại có đủ 10 ô không?";
+    } else {
+      label.textContent = "Hình minh họa sau khi gộp";
+      row.innerHTML = blocksFor(q.fullAnswer, q.carry === 1, "ten");
+      note.textContent = q.carry
+        ? "Đủ 10 ô đơn vị nên đổi thành 1 thanh chục mới (thanh màu đỏ). Đó chính là “nhớ 1”."
+        : "Ô đơn vị chưa đủ 10 nên không cần đổi thành thanh chục.";
+    }
+  } else {
+    if (stage === 0 && !done){
+      label.textContent = "Hình minh họa: có " + a + ", cần bớt đi " + b;
+      row.innerHTML = blocksFor(a, false, "unit");
+      note.textContent = q.carry
+        ? "Bước 1: ô đơn vị chỉ có " + units(a) + " mà cần bớt " + units(b) + " ô. Phải đổi 1 thanh chục thành 10 ô đơn vị."
+        : "Ô đơn vị đủ để bớt, không cần đổi thanh chục.";
+    } else if (!done && q.carry){
+      label.textContent = "Đã đổi 1 thanh chục thành 10 ô đơn vị";
+      let s = '<div class="stick-group">';
+      for (let i = 0; i < tens(a) - 1; i++) s += bundleHTML(i < tens(b) ? "crossed" : "");
+      s += looseHTML(units(b), "crossed");
+      s += looseHTML(units(a) + 10 - units(b), "anim-in");
+      row.innerHTML = s + "</div>";
+      note.textContent = "Phần mờ gạch chéo là " + b + " đã lấy đi. Hàng chục phải trừ thêm 1, đó là “nhớ 1”.";
+    } else {
+      label.textContent = "Hình minh họa còn lại";
+      row.innerHTML = blocksFor(q.fullAnswer, false, "ten");
+      note.textContent = "Còn lại " + tens(q.fullAnswer) + " thanh chục và " + units(q.fullAnswer)
+        + " ô đơn vị, tức là " + q.fullAnswer + ".";
+    }
+  }
+}
+
+/* ================= Hiển thị phép tính ================= */
+function isStepMode(){
+  if (testState || !$("stepToggle").checked) return false;
+  if (q && (q.a >= 100 || q.b >= 100 || q.fullAnswer >= 100)) return false;
+  return true;
+}
+function digitHTML(ch, cls){ return '<span class="digit ' + (cls || "") + '">' + ch + "</span>"; }
+function renderCalc(){
+  const box = $("calcBox");
+  const horizontal = ["pair10","within10","add20","sub20"].includes(q.topic)
+    && q.a < 100 && q.fullAnswer < 100;
+  if (horizontal){
+    box.className = "calc horizontal";
+    $("colLabels").innerHTML = "";
+    let main, decomp = "";
+    if (q.missing) main = q.a + " + " + (finished ? q.b : "?") + " = 10";
+    else main = q.a + " " + opSign(q.op) + " " + q.b + " = " + (finished ? q.answer : "?");
+    if (q.topic === "add20" && (step >= 1 || finished))
+      decomp = "= " + q.a + " + " + (10 - q.a) + " + " + (q.b - (10 - q.a)) + (finished ? " = " + q.answer : "");
+    if (q.topic === "sub20" && (step >= 1 || finished))
+      decomp = "= 10 − " + q.b + " + " + units(q.a) + (finished ? " = " + q.answer : "");
+    box.innerHTML = "<div>" + main + "</div><div class='decomp'>" + decomp + "</div>";
+    return;
+  }
+  box.className = "calc";
+  const stepMode = isStepMode();
+  const threeCol = q.a >= 100 || q.b >= 100 || q.fullAnswer >= 100;
+  const showUnit = finished || (stepMode && step >= 1);
+  const showTen = finished || (stepMode && step >= 2);
+  const hlUnit = stepMode && step === 0 && !finished;
+  const hlTen = stepMode && step === 1 && !finished;
+  const dig = (n, place) => {
+    const d = Math.floor(n / place) % 10;
+    if (place === 100) return d === 0 ? "&nbsp;" : String(d);
+    if (place === 10 && n < 10) return "&nbsp;";
+    return String(d);
+  };
+  const places = threeCol ? [100, 10, 1] : [10, 1];
+  $("colLabels").innerHTML = threeCol
+    ? "<span>Trăm</span><span>Chục</span><span>Đơn vị</span>"
+    : "<span>Chục</span><span>Đơn vị</span>";
+  const rowHTML = (sign, n) => '<div class="row"><span class="sign">' + sign
+    + '</span><span class="digits">'
+    + places.map(pl => digitHTML(dig(n, pl), (pl === 1 && hlUnit) || (pl === 10 && hlTen) ? "hl" : "")).join("")
+    + "</span></div>";
+  let html = '<div class="carry" id="carryBadge">1</div>';
+  html += rowHTML("", q.a);
+  html += rowHTML(opSign(q.op), q.b);
+  html += "<hr>";
+  const resDigits = places.map(pl => {
+    const shown = pl === 1 ? showUnit : (pl === 10 ? showTen : finished);
+    const hl = (pl === 1 && hlUnit) || (pl === 10 && hlTen);
+    return digitHTML(shown ? dig(q.fullAnswer, pl) : "?", shown ? "done" : (hl ? "hl" : "empty"));
+  }).join("");
+  html += '<div class="row"><span class="sign"></span><span class="digits">' + resDigits + "</span></div>";
+  box.innerHTML = html;
+  $("carryBadge").style.display = (q.carry === 1 && (finished || (stepMode && step >= 1))) ? "block" : "none";
+}
+
+/* ================= Âm thanh và đọc thành tiếng ================= */
+let audioCtx = null;
+function beep(freq, dur, delay){
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = audioCtx.currentTime + (delay || 0);
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.14, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t + dur);
+  } catch(e){}
+}
+const soundOk = () => { beep(660, .16, 0); beep(880, .22, .13); };
+const soundBad = () => beep(220, .25, 0);
+function starPop(){
+  const el = document.createElement("div");
+  el.className = "star-pop"; el.textContent = "★"; el.style.color = "#f59e0b";
+  const r = $("calcBox").getBoundingClientRect();
+  el.style.left = (r.left + r.width / 2 - 16) + "px";
+  el.style.top = (r.top + 10) + "px";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1150);
+}
+function speak(text){
+  try {
+    if (!("speechSynthesis" in window)) return false;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "vi-VN"; u.rate = 0.92;
+    const voice = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("vi"));
+    if (voice) u.voice = voice;
+    speechSynthesis.speak(u);
+    return true;
+  } catch(e){ return false; }
+}
+
+/* ================= Luồng làm bài ================= */
+function setFeedback(text, kind){
+  const f = $("feedback");
+  f.textContent = text || "";
+  f.className = "feedback" + (text ? " show " + kind : "");
+}
+function currentStage(){
+  if (finished) return 99;
+  if (!isStepMode()) return 0;
+  return q.steps[Math.min(step, q.steps.length - 1)].stage;
+}
+function refresh(){
+  renderCalc();
+  renderIllustration(currentStage());
+}
+function newQuestion(customRaw){
+  let raw;
+  if (customRaw) raw = customRaw;
+  else if (testState && testState.diagnostic) raw = genForTopic(testState.seq[testState.index]);
+  else if (testState && testState.cond) raw = genByConditions(testState.cond.op, testState.cond.sel);
+  else if (condState){
+    raw = genByConditions(condState.op, condState.sel);
+    for (let i = 0; i < 30 && raw && (raw.topic + ":" + raw.a + raw.op + raw.b) === lastKey; i++)
+      raw = genByConditions(condState.op, condState.sel);
+  }
+  else {
+    const topic = testState ? testState.topic : currentTopic;
+    raw = genForTopic(topic);
+    for (let i = 0; i < 30; i++){
+      const key = raw.topic + ":" + raw.a + raw.op + raw.b;
+      const dupTest = testState && testState.seen.has(key);
+      if (key !== lastKey && !dupTest) break;
+      raw = genForTopic(topic);
+    }
+  }
+  lastKey = raw.topic + ":" + raw.a + raw.op + raw.b;
+  if (testState) testState.seen.add(lastKey);
+  q = makeQuestion(raw);
+  step = 0; wrongAttempts = 0; hintUsed = false; finished = false;
+  $("summaryArea").style.display = "none";
+  $("exerciseArea").style.display = "block";
+  $("workTitle").textContent = customRaw ? "Phép tính tự nhập"
+    : testState ? (testState.diagnostic ? "Kiểm tra nhanh: bắt đầu từ đâu?"
+        : testState.cond ? "Đề theo điều kiện: " + condLabel(testState.cond.op, testState.cond.sel)
+        : "Đề ngẫu nhiên: " + topicById(testState.topic).name.replace(/^\d+\.\s*/, ""))
+    : condState ? "Câu ngẫu nhiên: " + condLabel(condState.op, condState.sel)
+    : topicById(currentTopic).name;
+  if (testState){
+    $("progressBar").style.display = "block";
+    $("progressText").textContent = "Câu " + (testState.index + 1) + " / " + testState.count;
+    $("progressFill").style.width = (testState.index / testState.count * 100) + "%";
+    $("hintBtn").style.display = "none";
+    $("randomBtn").style.display = "none";
+  } else {
+    $("progressBar").style.display = "none";
+    $("progressText").textContent = "";
+    $("hintBtn").style.display = "";
+    $("randomBtn").style.display = "";
+  }
+  $("nextBtn").style.display = "none";
+  $("checkBtn").style.display = "";
+  $("answer").value = "";
+  $("answer").disabled = false;
+  setFeedback("", "");
+  $("prompt").innerHTML = isStepMode() ? q.steps[0].prompt
+    : q.missing ? q.a + " + <span class='hl-text'>?</span> = 10. Số còn thiếu là mấy?"
+    : "Em hãy tính: <span class='hl-text'>" + q.a + " " + opSign(q.op) + " " + q.b + " = ?</span>";
+  refresh();
+  $("answer").focus({ preventScroll: true });
+}
+function selectTopic(id){
+  currentTopic = id;
+  testState = null;
+  condState = null;
+  renderTopicList();
+  newQuestion();
+}
+function finishQuestion(firstTry){
+  finished = true;
+  refresh();
+  $("checkBtn").style.display = "none";
+  $("hintBtn").style.display = "none";
+  $("answer").disabled = true;
+  if (!testState){
+    stats.total++;
+    const per = stats.per[q.topic] || (stats.per[q.topic] = { total:0, first:0 });
+    per.total++;
+    if (firstTry && !hintUsed){ stats.first++; per.first++; stats.streak++; stats.stars++; }
+    else if (firstTry) stats.streak++;
+    else stats.streak = 0;
+    stats.bestStreak = Math.max(stats.bestStreak, stats.streak);
+    saveStats();
+    setFeedback("Đúng rồi! " + readAloudText(), "ok");
+    $("nextBtn").style.display = "";
+    $("nextBtn").focus({ preventScroll: true });
+  }
+  soundOk(); starPop();
+}
+function checkAnswer(){
+  if (finished) return;
+  const rawText = $("answer").value.trim();
+  if (rawText === ""){ setFeedback("Em hãy nhập đáp án trước nhé.", "info"); $("answer").focus(); return; }
+  const given = parseInt(rawText, 10);
+  if (isNaN(given)){ setFeedback("Đáp án phải là một số nhé.", "info"); return; }
+
+  if (isStepMode()){
+    const cur = q.steps[step];
+    if (given === cur.expected){
+      $("answer").value = "";
+      if (step < q.steps.length - 1){
+        step++;
+        refresh();
+        $("prompt").innerHTML = q.steps[step].prompt;
+        setFeedback(cur.ok || "Đúng rồi, làm tiếp bước sau nhé!", "ok");
+        beep(660, .15, 0);
+        $("answer").focus({ preventScroll: true });
+      } else {
+        finishQuestion(wrongAttempts === 0);
+      }
+    } else {
+      wrongAttempts++;
+      soundBad();
+      // Chẩn đoán quên nhớ ở bước hàng chục
+      if (q.carry === 1 && step === q.steps.length - 1 && q.steps.length === 2){
+        const forgetDigit = q.op === "+" ? tens(q.a) + tens(q.b) : tens(q.a) - tens(q.b);
+        if (given === forgetDigit){
+          stats.forget++; saveStats();
+          setFeedback(errorMessage("forget"), "bad");
+          $("answer").select();
+          return;
+        }
+      }
+      setFeedback("Chưa đúng. " + hintText(), "bad");
+      $("answer").select();
+    }
+    return;
+  }
+
+  if (testState){
+    const ok = given === q.answer;
+    if (ok) testState.correct++;
+    else testState.wrongList.push({ q: q, given: given, kind: classifyError(given) });
+    testState.index++;
+    if (testState.index >= testState.count) showSummary();
+    else newQuestion();
+    return;
+  }
+  if (given === q.answer){
+    finishQuestion(wrongAttempts === 0);
+  } else {
+    wrongAttempts++;
+    soundBad();
+    const kind = classifyError(given);
+    if (kind === "forget") stats.forget++;
+    if (kind === "reverse") stats.reverse++;
+    if (kind) saveStats();
+    setFeedback(errorMessage(kind), "bad");
+    renderIllustration(1);
+    $("answer").select();
+  }
+}
+function questionText(qq){
+  return qq.missing ? qq.a + " + ? = 10" : qq.a + " " + opSign(qq.op) + " " + qq.b;
+}
+function showSummary(){
+  finished = true;
+  $("exerciseArea").style.display = "none";
+  $("progressFill").style.width = "100%";
+  $("progressText").textContent = "Đã xong";
+  const s = $("summaryArea");
+  s.style.display = "block";
+  const wasDiag = testState.diagnostic;
+  let html = "<h3>" + (wasDiag ? "Kết quả kiểm tra nhanh" : "Kết quả làm đề") + "</h3>";
+  html += '<div class="score">' + testState.correct + " / " + testState.count + " câu đúng</div>";
+  if (wasDiag){
+    const firstWrong = testState.wrongList.length ? testState.wrongList[0].q.topic : "mix";
+    const rec = topicById(firstWrong);
+    html += "<p>Chủ đề nên bắt đầu học: <b>" + rec.name + "</b>.</p>"
+      + "<p>" + rec.desc + " Học mỗi ngày 10-15 phút, đúng đều trên 80% rồi mới chuyển chủ đề tiếp theo.</p>";
+    html += '<button class="btn btn-next" id="goTopicBtn" type="button" style="display:inline-block;">Học chủ đề này ngay</button>';
+    s.innerHTML = html;
+    $("goTopicBtn").addEventListener("click", () => selectTopic(firstWrong));
+    testState = null;
+    renderTopicList();
+    return;
+  }
+  const ratio = testState.correct / testState.count;
+  if (ratio === 1) html += "<p>Xuất sắc! Em đã nắm chắc chủ đề này.</p>";
+  else if (ratio >= 0.8) html += "<p>Rất tốt! Em chỉ cần cẩn thận hơn một chút nữa.</p>";
+  else if (ratio >= 0.5) html += "<p>Em đã làm được hơn một nửa. Hãy luyện thêm ở chế độ làm từng bước nhé.</p>";
+  else html += "<p>Chưa sao cả. Em quay lại chủ đề trước trong lộ trình, làm chậm từng bước sẽ hiểu ngay.</p>";
+  if (testState.wrongList.length){
+    html += "<p style='margin-top:14px;'><b>Các câu cần xem lại:</b></p><ul>";
+    for (const w of testState.wrongList){
+      html += "<li>" + questionText(w.q) + " = <b>" + w.q.answer + "</b> (em làm: " + w.given + ")"
+        + (w.kind === "forget" ? " - lỗi quên nhớ" : w.kind === "reverse" ? " - lỗi trừ ngược" : "")
+        + " <i>(" + topicById(w.q.topic).name.replace(/^\d+\.\s*/, "") + ")</i></li>";
+    }
+    html += "</ul>";
+  }
+  html += '<button class="btn btn-next" id="againBtn" type="button" style="display:inline-block;">Tạo đề mới</button>';
+  html += '<button class="btn btn-hint" id="backBtn" type="button">Về luyện tập</button>';
+  s.innerHTML = html;
+  const topic = testState.topic, count = testState.count;
+  $("againBtn").addEventListener("click", () => startTest(topic, count));
+  $("backBtn").addEventListener("click", () => selectTopic(currentTopic));
+  if (ratio >= 0.8){ soundOk(); starPop(); }
+}
+function startTest(topic, count){
+  testState = { topic: topic, count: count, index: 0, correct: 0,
+                wrongList: [], seen: new Set(), diagnostic: false, seq: null };
+  renderTopicList();
+  newQuestion();
+}
+function startCondTest(opChoice, sel, count){
+  testState = { topic: "mix", count: count, index: 0, correct: 0,
+                wrongList: [], seen: new Set(), diagnostic: false, seq: null,
+                cond: { op: opChoice, sel: sel } };
+  condState = null;
+  renderTopicList();
+  newQuestion();
+}
+function startDiagnostic(){
+  const seq = ["pair10","within10","within10","add20","sub20","nocarry","carryAdd","carrySub"];
+  testState = { topic: "mix", count: seq.length, index: 0, correct: 0,
+                wrongList: [], seen: new Set(), diagnostic: true, seq: seq };
+  renderTopicList();
+  newQuestion();
+}
+
+/* ================= In phiếu bài tập ================= */
+function printWorksheet(cond){
+  const topic = $("testTopic").value;
+  const seen = new Set(), items = [];
+  for (let i = 0; i < testCount; i++){
+    let raw = cond ? genByConditions(cond.op, cond.sel) : genForTopic(topic);
+    for (let k = 0; k < 30 && raw && seen.has(raw.topic + raw.a + raw.op + raw.b); k++)
+      raw = cond ? genByConditions(cond.op, cond.sel) : genForTopic(topic);
+    if (!raw) break;
+    seen.add(raw.topic + raw.a + raw.op + raw.b);
+    items.push(makeQuestion(raw));
+  }
+  const title = cond ? condLabel(cond.op, cond.sel)
+    : topicById(topic).name.replace(/^\d+\.\s*/, "");
+  $("printArea").innerHTML =
+    "<h1>Phiếu bài tập Toán lớp 2</h1>"
+    + '<div class="meta">Họ và tên: ..............................&nbsp;&nbsp; Lớp: ............<br>'
+    + "Chủ đề: " + title + " (" + testCount + " câu)</div>"
+    + '<div class="grid">'
+    + items.map((it, i) => "<div>Câu " + (i + 1) + ".&nbsp; " + questionText(it) + " = ......</div>").join("")
+    + "</div>"
+    + '<div class="answers"><h1>Đáp án</h1>'
+    + items.map((it, i) => "Câu " + (i + 1) + ": " + it.answer).join("&nbsp;&nbsp;&nbsp;")
+    + "</div>";
+  window.print();
+}
+
+/* ================= Sự kiện ================= */
+$("diagBtn").addEventListener("click", startDiagnostic);
+document.querySelectorAll("#countRow .count-btn").forEach(btn =>
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#countRow .count-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    testCount = parseInt(btn.dataset.count, 10);
+  }));
+$("makeTestBtn").addEventListener("click", () => startTest($("testTopic").value, testCount));
+$("printBtn").addEventListener("click", () => printWorksheet(null));
+function renderCondList(){
+  let html = "", lastGroup = "";
+  for (const c of CONDITIONS){
+    if (c.group !== lastGroup){ html += '<div class="cond-group">' + c.group + "</div>"; lastGroup = c.group; }
+    const show = condOp === "both" || c.op === "both" || c.op === condOp;
+    html += '<label class="cond-row' + (show ? "" : " off") + '">'
+      + '<input type="checkbox" value="' + c.id + '"' + (show ? "" : " disabled") + "> " + c.label + "</label>";
+  }
+  $("condList").innerHTML = html;
+}
+document.querySelectorAll("#condOpRow .count-btn").forEach(btn =>
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#condOpRow .count-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    condOp = btn.dataset.op;
+    const keep = selectedConditions();
+    renderCondList();
+    document.querySelectorAll("#condList input").forEach(i => { i.checked = keep.includes(i.value); });
+    $("condError").textContent = "";
+  }));
+function readCondSelection(){
+  const sel = selectedConditions();
+  const conflict = condConflict(sel);
+  if (conflict){ $("condError").textContent = conflict + " Em bỏ bớt một điều kiện nhé."; soundBad(); return null; }
+  if (!genByConditions(condOp, sel)){
+    $("condError").textContent = "Các điều kiện này không sinh được phép tính trong phạm vi 100. Em bỏ bớt một điều kiện nhé.";
+    soundBad(); return null;
+  }
+  $("condError").textContent = "";
+  return sel;
+}
+$("condOneBtn").addEventListener("click", () => {
+  const sel = readCondSelection();
+  if (!sel) return;
+  testState = null;
+  condState = { op: condOp, sel: sel };
+  renderTopicList();
+  newQuestion();
+});
+$("condTestBtn").addEventListener("click", () => {
+  const sel = readCondSelection();
+  if (sel) startCondTest(condOp, sel, testCount);
+});
+$("condPrintBtn").addEventListener("click", () => {
+  const sel = readCondSelection();
+  if (sel) printWorksheet({ op: condOp, sel: sel });
+});
+$("randomBtn").addEventListener("click", () => newQuestion());
+$("stepToggle").addEventListener("change", () => { if (!testState) newQuestion(); });
+$("sticksToggle").addEventListener("change", () => {
+  illHidden = !$("sticksToggle").checked;
+  refresh();
+});
+$("hideIllBtn").addEventListener("click", () => {
+  illHidden = true;
+  $("sticksToggle").checked = false;
+  refresh();
+});
+$("showIllBtn").addEventListener("click", () => {
+  illHidden = false;
+  $("sticksToggle").checked = true;
+  refresh();
+});
+$("menuBtn").addEventListener("click", () => {
+  const hidden = $("mainGrid").classList.toggle("menu-hidden");
+  $("menuBtn").textContent = hidden ? "☰ Hiện menu" : "☰ Ẩn menu";
+});
+$("checkBtn").addEventListener("click", checkAnswer);
+$("nextBtn").addEventListener("click", () => newQuestion());
+$("hintBtn").addEventListener("click", () => {
+  hintUsed = true;
+  setFeedback(hintText(), "info");
+  renderIllustration(Math.max(currentStage(), 1));
+  $("answer").focus({ preventScroll: true });
+});
+$("speakBtn").addEventListener("click", () => {
+  const text = $("prompt").innerText.replace(/\s+/g, " ");
+  if (!speak(text)) setFeedback("Máy này chưa có giọng đọc tiếng Việt. Em đọc to câu hỏi lên nhé!", "info");
+});
+$("fsBtn").addEventListener("click", () => {
+  const box = $("sticksBox");
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (box.requestFullscreen) box.requestFullscreen();
+});
+document.addEventListener("fullscreenchange", () => {
+  $("fsBtn").textContent = document.fullscreenElement ? "Thu nhỏ (Esc)" : "Phóng to toàn màn hình";
+});
+$("answer").addEventListener("keydown", e => {
+  if (e.key === "Enter"){ e.preventDefault(); checkAnswer(); }
+});
+document.addEventListener("keydown", e => {
+  if (finished && !testState && e.key === "Enter" && document.activeElement !== $("nextBtn")){
+    e.preventDefault(); newQuestion();
+  }
+});
+$("soundBtn").addEventListener("click", () => {
+  soundOn = !soundOn;
+  $("soundBtn").textContent = "Âm thanh: " + (soundOn ? "Bật" : "Tắt");
+});
+$("resetBtn").addEventListener("click", () => {
+  stats = emptyStats();
+  saveStats();
+});
+function startCustom(){
+  const err = $("customError");
+  const aText = $("customA").value.trim(), bText = $("customB").value.trim();
+  const op = $("customOp").value;
+  const fail = msg => { err.textContent = msg; soundBad(); };
+  if (aText === "" || bText === "") return fail("Em hãy nhập đủ hai số nhé.");
+  if (!/^\d+$/.test(aText) || !/^\d+$/.test(bText))
+    return fail("Chỉ nhập số nguyên từ 0 đến 100 thôi nhé.");
+  const a = parseInt(aText, 10), b = parseInt(bText, 10);
+  if (a > 100 || b > 100) return fail("Số nhập vào phải trong phạm vi 100.");
+  if (op === "+" && a + b > 100)
+    return fail(a + " + " + b + " = " + (a + b) + ", vượt quá phạm vi 100 rồi.");
+  if (op === "-" && a < b)
+    return fail("Số bị trừ phải lớn hơn hoặc bằng số trừ: " + a + " bé hơn " + b + ".");
+  err.textContent = "";
+  testState = null;
+  condState = null;
+  currentTopic = classifyCustom(a, b, op);
+  renderTopicList();
+  newQuestion({ topic: currentTopic, a: a, b: b, op: op });
+}
+$("customBtn").addEventListener("click", startCustom);
+["customA", "customB"].forEach(id =>
+  $(id).addEventListener("keydown", e => {
+    if (e.key === "Enter"){ e.preventDefault(); startCustom(); }
+  }));
+(function buildPad(){
+  const pad = $("pad");
+  ["1","2","3","4","5","6","7","8","9","0"].forEach(d => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = d;
+    b.addEventListener("click", () => {
+      if ($("answer").disabled) return;
+      if ($("answer").value.length < 3) $("answer").value += d;
+      $("answer").focus({ preventScroll: true });
+    });
+    pad.appendChild(b);
+  });
+  const del = document.createElement("button");
+  del.type = "button"; del.textContent = "←"; del.title = "Xoá";
+  del.addEventListener("click", () => { $("answer").value = $("answer").value.slice(0, -1); $("answer").focus({ preventScroll: true }); });
+  pad.appendChild(del);
+  const clr = document.createElement("button");
+  clr.type = "button"; clr.textContent = "C"; clr.title = "Xoá hết";
+  clr.addEventListener("click", () => { $("answer").value = ""; $("answer").focus({ preventScroll: true }); });
+  pad.appendChild(clr);
+})();
+
+/* ================= Khởi tạo ================= */
+renderCondList();
+$("testTopic").innerHTML = TOPICS.map(t =>
+  '<option value="' + t.id + '"' + (t.id === "mix" ? " selected" : "") + ">" + t.name + "</option>").join("");
+if (window.innerWidth < 860){
+  $("mainGrid").classList.add("menu-hidden");
+  $("menuBtn").textContent = "☰ Hiện menu";
+}
+currentTopic = recommendedTopic();
+renderStats();
+renderTopicList();
+newQuestion();
+</script>
+</body>
+</html>
