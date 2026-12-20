@@ -356,7 +356,7 @@
     <div class="summary" id="summaryArea"></div>
   </section>
 </main>
-<footer>App chạy hoàn toàn offline. Kết quả học được lưu trên máy này. · Phiên bản 2.1.2</footer>
+<footer>App chạy hoàn toàn offline. Kết quả học được lưu trên máy này. · Phiên bản 2.1.3</footer>
 <div id="printArea"></div>
 <script>
 "use strict";
@@ -1084,7 +1084,7 @@ function finishQuestion(firstTry){
     stats.bestStreak = Math.max(stats.bestStreak, stats.streak);
     saveStats();
     showFinalAnswer(true);
-    setFeedback("Đúng rồi! Em nhìn đáp án cuối cùng ở trên, xong bấm “Câu tiếp theo” nhé.", "ok");
+    setFeedback("Đúng rồi! Em nhìn đáp án cuối cùng ở trên, xong nhấn Enter hoặc bấm “Câu tiếp theo” để sang câu mới.", "ok");
     $("nextBtn").style.display = "";
     $("nextBtn").blur();
   }
@@ -1140,13 +1140,13 @@ function checkAnswer(){
     showFinalAnswer(ok);
     $("progressFill").style.width = ((testState.index + 1) / testState.count * 100) + "%";
     if (ok){
-      setFeedback("Đúng rồi! Em nhìn đáp án cuối cùng ở trên, xong bấm nút bên dưới để đi tiếp.", "ok");
+      setFeedback("Đúng rồi! Em nhìn đáp án cuối cùng ở trên, xong nhấn Enter hoặc bấm nút bên dưới để đi tiếp.", "ok");
       soundOk(); starPop();
     } else {
       const kind = classifyError(given);
       setFeedback("Chưa đúng. Em làm: " + given + ". "
         + (kind ? errorMessage(kind) + " " : "")
-        + "Đáp án cuối cùng ở trên, em nhìn kỹ rồi bấm nút bên dưới.", "bad");
+        + "Đáp án cuối cùng ở trên, em nhìn kỹ rồi nhấn Enter hoặc bấm nút bên dưới.", "bad");
       soundBad();
     }
     $("checkBtn").style.display = "none";
@@ -1345,13 +1345,21 @@ $("menuBtn").addEventListener("click", () => {
   $("menuBtn").textContent = hidden ? "☰ Hiện menu" : "☰ Ẩn menu";
 });
 $("checkBtn").addEventListener("click", checkAnswer);
-$("nextBtn").addEventListener("click", () => {
-  if (Date.now() - finishedAt < 800) return; // vừa hiện đáp án, chưa chuyển câu vội
+function advanceToNext(){
+  if (!finished) return;
+  if (Date.now() - finishedAt < 350) return; // lần Enter nộp đáp án không tính là chuyển câu
   if (testState){
     testState.index++;
     if (testState.index >= testState.count) showSummary();
     else newQuestion();
   } else newQuestion();
+}
+$("nextBtn").addEventListener("click", advanceToNext);
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && finished){
+    e.preventDefault();
+    advanceToNext();
+  }
 });
 $("hintBtn").addEventListener("click", () => {
   hintUsed = true;
