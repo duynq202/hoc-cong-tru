@@ -356,7 +356,7 @@
     <div class="summary" id="summaryArea"></div>
   </section>
 </main>
-<footer>App chạy hoàn toàn offline. Kết quả học được lưu trên máy này.</footer>
+<footer>App chạy hoàn toàn offline. Kết quả học được lưu trên máy này. · Phiên bản 2.1.2</footer>
 <div id="printArea"></div>
 <script>
 "use strict";
@@ -399,6 +399,7 @@ let testState = null;      // {topic,count,index,correct,wrongList,seen,diagnost
 let testCount = 10;
 let soundOn = true;
 let illHidden = false;
+let finishedAt = 0;
 
 /* ================= Thống kê ================= */
 let stats = loadStats();
@@ -1068,6 +1069,7 @@ function selectTopic(id){
 }
 function finishQuestion(firstTry){
   finished = true;
+  finishedAt = Date.now();
   refresh();
   $("checkBtn").style.display = "none";
   $("hintBtn").style.display = "none";
@@ -1084,7 +1086,7 @@ function finishQuestion(firstTry){
     showFinalAnswer(true);
     setFeedback("Đúng rồi! Em nhìn đáp án cuối cùng ở trên, xong bấm “Câu tiếp theo” nhé.", "ok");
     $("nextBtn").style.display = "";
-    $("nextBtn").focus({ preventScroll: true });
+    $("nextBtn").blur();
   }
   soundOk(); starPop();
 }
@@ -1133,6 +1135,7 @@ function checkAnswer(){
     if (ok) testState.correct++;
     else testState.wrongList.push({ q: q, given: given, kind: classifyError(given) });
     finished = true;
+    finishedAt = Date.now();
     refresh();
     showFinalAnswer(ok);
     $("progressFill").style.width = ((testState.index + 1) / testState.count * 100) + "%";
@@ -1151,7 +1154,7 @@ function checkAnswer(){
     $("nextBtn").textContent = testState.index >= testState.count - 1
       ? "Xem kết quả →" : "Câu tiếp theo →";
     $("nextBtn").style.display = "";
-    $("nextBtn").focus({ preventScroll: true });
+    $("nextBtn").blur();
     return;
   }
   if (given === q.answer){
@@ -1343,6 +1346,7 @@ $("menuBtn").addEventListener("click", () => {
 });
 $("checkBtn").addEventListener("click", checkAnswer);
 $("nextBtn").addEventListener("click", () => {
+  if (Date.now() - finishedAt < 800) return; // vừa hiện đáp án, chưa chuyển câu vội
   if (testState){
     testState.index++;
     if (testState.index >= testState.count) showSummary();
@@ -1369,11 +1373,6 @@ document.addEventListener("fullscreenchange", () => {
 });
 $("answer").addEventListener("keydown", e => {
   if (e.key === "Enter"){ e.preventDefault(); checkAnswer(); }
-});
-document.addEventListener("keydown", e => {
-  if (finished && !testState && e.key === "Enter" && document.activeElement !== $("nextBtn")){
-    e.preventDefault(); newQuestion();
-  }
 });
 $("soundBtn").addEventListener("click", () => {
   soundOn = !soundOn;
