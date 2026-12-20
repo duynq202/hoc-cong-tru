@@ -186,6 +186,10 @@
   .feedback.ok{background:var(--ok); color:#166534; border:1px solid #86efac;}
   .feedback.bad{background:#fef2f2; color:#991b1b; border:1px solid #fca5a5;}
   .feedback.info{background:var(--warn); color:#9a3412; border:1px solid #fdba74;}
+  .final-answer{display:none; font-size:34px; font-weight:800; text-align:center; border-radius:12px; padding:14px 10px; margin-bottom:14px; font-variant-numeric:tabular-nums; animation:popIn .5s ease;}
+  .final-answer.ok{display:block; background:var(--ok); color:#166534; border:2px solid #86efac;}
+  .final-answer.bad{display:block; background:#fef2f2; color:#991b1b; border:2px solid #fca5a5;}
+  .final-answer small{display:block; font-size:15px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; opacity:.75; margin-bottom:2px;}
   .pad{display:grid; grid-template-columns:repeat(5,58px); gap:8px; margin-top:16px;}
   .pad button{font-size:23px; font-weight:700; padding:11px 0; border:1.5px solid var(--line); background:#fff; border-radius:10px; cursor:pointer; font-family:inherit; color:var(--ink);}
   .pad button:hover{border-color:var(--blue); background:var(--soft);}
@@ -335,6 +339,7 @@
         </div>
         <div class="ask">
           <div class="prompt" id="prompt"></div>
+          <div class="final-answer" id="finalAnswer"></div>
           <div class="answer-row">
             <input id="answer" inputmode="numeric" autocomplete="off" aria-label="Đáp án">
             <button class="btn btn-check" id="checkBtn" type="button">Kiểm tra</button>
@@ -975,6 +980,13 @@ function speak(text){
 }
 
 /* ================= Luồng làm bài ================= */
+function showFinalAnswer(ok){
+  const el = $("finalAnswer");
+  const expr = q.missing ? q.a + " + " + q.b + " = 10"
+    : q.a + " " + opSign(q.op) + " " + q.b + " = " + q.fullAnswer;
+  el.innerHTML = "<small>Đáp án cuối cùng</small>" + expr;
+  el.className = "final-answer " + (ok ? "ok" : "bad");
+}
 function setFeedback(text, kind){
   const f = $("feedback");
   f.textContent = text || "";
@@ -1034,6 +1046,9 @@ function newQuestion(customRaw){
     $("randomBtn").style.display = "";
   }
   $("nextBtn").style.display = "none";
+  $("nextBtn").textContent = "Câu tiếp theo →";
+  $("finalAnswer").className = "final-answer";
+  $("finalAnswer").innerHTML = "";
   $("checkBtn").style.display = "";
   $("answer").value = "";
   $("answer").disabled = false;
@@ -1066,7 +1081,8 @@ function finishQuestion(firstTry){
     else stats.streak = 0;
     stats.bestStreak = Math.max(stats.bestStreak, stats.streak);
     saveStats();
-    setFeedback("Đúng rồi! " + readAloudText(), "ok");
+    showFinalAnswer(true);
+    setFeedback("Đúng rồi! Em nhìn đáp án cuối cùng ở trên, xong bấm “Câu tiếp theo” nhé.", "ok");
     $("nextBtn").style.display = "";
     $("nextBtn").focus({ preventScroll: true });
   }
@@ -1116,9 +1132,26 @@ function checkAnswer(){
     const ok = given === q.answer;
     if (ok) testState.correct++;
     else testState.wrongList.push({ q: q, given: given, kind: classifyError(given) });
-    testState.index++;
-    if (testState.index >= testState.count) showSummary();
-    else newQuestion();
+    finished = true;
+    refresh();
+    showFinalAnswer(ok);
+    $("progressFill").style.width = ((testState.index + 1) / testState.count * 100) + "%";
+    if (ok){
+      setFeedback("Đúng rồi! Em nhìn đáp án cuối cùng ở trên, xong bấm nút bên dưới để đi tiếp.", "ok");
+      soundOk(); starPop();
+    } else {
+      const kind = classifyError(given);
+      setFeedback("Chưa đúng. Em làm: " + given + ". "
+        + (kind ? errorMessage(kind) + " " : "")
+        + "Đáp án cuối cùng ở trên, em nhìn kỹ rồi bấm nút bên dưới.", "bad");
+      soundBad();
+    }
+    $("checkBtn").style.display = "none";
+    $("answer").disabled = true;
+    $("nextBtn").textContent = testState.index >= testState.count - 1
+      ? "Xem kết quả →" : "Câu tiếp theo →";
+    $("nextBtn").style.display = "";
+    $("nextBtn").focus({ preventScroll: true });
     return;
   }
   if (given === q.answer){
@@ -1309,7 +1342,13 @@ $("menuBtn").addEventListener("click", () => {
   $("menuBtn").textContent = hidden ? "☰ Hiện menu" : "☰ Ẩn menu";
 });
 $("checkBtn").addEventListener("click", checkAnswer);
-$("nextBtn").addEventListener("click", () => newQuestion());
+$("nextBtn").addEventListener("click", () => {
+  if (testState){
+    testState.index++;
+    if (testState.index >= testState.count) showSummary();
+    else newQuestion();
+  } else newQuestion();
+});
 $("hintBtn").addEventListener("click", () => {
   hintUsed = true;
   setFeedback(hintText(), "info");
